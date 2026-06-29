@@ -58,6 +58,10 @@ export default function PadreScreen() {
       },
     });
   }
+
+  async function handleDashboardScreen(){
+    navigator.navigate("padreDashScreen");
+  }
                       
 
   
@@ -142,6 +146,17 @@ export default function PadreScreen() {
         </View>
 
         {/*fin contenido cards incidentes `${inci.nombre_alumno}-${inci.id}`*/}
+        {/*dashboard button */}
+        <View style={styles.dashboardButtonContainer}>
+          <Pressable style={({pressed}) => [styles.dashboardbutton, pressed && 
+            styles.dashboardbuttonpressed]} onPress={handleDashboardScreen}>
+            <MaterialIcons name="dashboard" size={22}
+              color={COLORS.primaryContainer}/>
+
+            <ThemedText type="button" color="primary">Dashboard</ThemedText>
+          </Pressable>
+
+        </View>
 
         
         
@@ -253,6 +268,30 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     alignSelf: "center",
   },
+
+  dashboardButtonContainer: {
+    paddingTop: 40,
+    paddingBottom: 16,
+    alignItems: "center"
+  },
+  dashboardbutton: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    backgroundColor: "#ebc2b1",
+    paddingVertical: 14,
+    paddingHorizontal: 26,
+    borderRadius: 9999,
+
+  },
+  dashboardbuttonpressed: {
+    backgroundColor: "#eba78a",
+    transform: [{
+      scale: 0.95
+    }],
+    boxShadow: `0px 1px 4px #eba78a`
+
+  }
   
 
 })

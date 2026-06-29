@@ -34,7 +34,9 @@ export function useloadDatos(){
 
             //guardar
             setHijos(dataHijos);
+            
             setIncidenciasxHijo(inciMapeo);
+            
         } catch{
             setError("No se cargaron los datos");
         } finally{
