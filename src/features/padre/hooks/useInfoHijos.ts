@@ -34,14 +34,14 @@ export function useHijosScreen() {
   const [filtros, setFiltros] = useState<FiltrosIncidencia>(FILTROS_INICIALES);
   const [busquedaHijo, setBusquedaHijo] = useState("");
 
-  // ─── Carga inicial de hijos ───────────────────────────────────────────────
+  //Carga inicial de hijos
   useEffect(() => {
     ObtenerHijos()
       .then(setHijos)
       .finally(() => setCargandoHijos(false));
   }, []);
 
-  // ─── Carga de incidencias al cambiar hijo ─────────────────────────────────
+  //Carga de incidencias al cambiar hijo
   useEffect(() => {
     if (!hijoSeleccionado) return;
     setCargandoIncidencias(true);
@@ -58,7 +58,7 @@ export function useHijosScreen() {
     setFiltros(FILTROS_INICIALES);
   }, []);
 
-  // ─── Opciones únicas para los filtros (derivan de los datos reales) ────────
+  // Opciones únicas para los filtros (derivan de los datos reales)
   const profesoresDisponibles = useMemo(
     () => [...new Set(incidencias.map((i) => i.teacherName))].sort(),
     [incidencias]
@@ -77,7 +77,7 @@ export function useHijosScreen() {
     return [...set].sort((a, b) => b.localeCompare(a));
   }, [incidencias]);
 
-  // ─── Filtrado (todo en cliente) ───────────────────────────────────────────
+  // Filtrado (todo en cliente) 
   const incidenciasFiltradas = useMemo(() => {
     return incidencias.filter((i) => {
       if (filtros.estado !== "TODAS" && i.status !== filtros.estado) return false;
@@ -90,7 +90,7 @@ export function useHijosScreen() {
     });
   }, [incidencias, filtros]);
 
-  // ─── Contadores ───────────────────────────────────────────────────────────
+  //Contadores 
   const contadores = useMemo(
     () => ({
       total: incidencias.length,
@@ -100,7 +100,7 @@ export function useHijosScreen() {
     [incidencias]
   );
 
-  // ─── Hijos filtrados para el buscador del modal ───────────────────────────
+  //Hijos filtrados para el buscador del modal 
   const hijosFiltrados = useMemo(() => {
     if (!busquedaHijo.trim()) return hijos;
     const q = busquedaHijo.toLowerCase();
