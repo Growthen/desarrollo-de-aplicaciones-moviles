@@ -3,12 +3,13 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
 import {
   CoordinadorScreen, CursosScreen, CrearCursoScreen,
-  AsignarAlumnosScreen, UsuariosScreen, RegistrarUsuarioScreen
+  AsignarAlumnosScreen, UsuariosScreen, RegistrarUsuarioScreen,
 } from "@/features/coordinador";
 import DetalleCursoScreen from "@/features/coordinador/screens/DetalleCursoScreen";
 import EditarUsuarioScreen from "@/features/coordinador/screens/EditarUsuarioScreen";
 import EditarCursoScreen from "@/features/coordinador/screens/EditarCursoScreen";
 import ConfigurationNavigator from "../components/ConfigurationNavigator";
+import ReportsNavigator from "../components/ReportsNavigator";
 import { MaterialIcons } from "@expo/vector-icons";
 
 const Tab = createBottomTabNavigator();
@@ -25,6 +26,7 @@ export default function CoordinadorNavigator() {
       <Tab.Screen name="CoordinadorDetalleCurso" component={DetalleCursoScreen} options={{ tabBarStyle: { display: "none" }, tabBarItemStyle: { display: "none" }, tabBarButton: () => null }} />
       <Tab.Screen name="CoordinadorEditarUsuario" component={EditarUsuarioScreen} options={{ tabBarStyle: { display: "none" }, tabBarItemStyle: { display: "none" }, tabBarButton: () => null }} />
       <Tab.Screen name="CoordinadorEditarCurso" component={EditarCursoScreen} options={{ tabBarStyle: { display: "none" }, tabBarItemStyle: { display: "none" }, tabBarButton: () => null }} />
+      <Tab.Screen name="CoordinadorReportes" component={ReportsNavigator} options={{ title: "Reportes", tabBarIcon: ({ color, size }) => (<MaterialIcons name="assignment" size={size} color={color} />), }} />
       <Tab.Screen name="Configuration" component={ConfigurationNavigator} options={{ title: "Configuración", tabBarIcon: ({ color, size }) => <MaterialIcons name="settings" size={size} color={color} /> }} />
     </Tab.Navigator>
   );

@@ -1,6 +1,7 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 
 import PadreHijosStack from "@/features/padre/navigation/PadreHijosStack";
+import { ReporteEstudianteScreen } from "@/features/reports";
 import ConfigurationNavigator from "../components/ConfigurationNavigator";
 import { MaterialIcons } from "@expo/vector-icons";
 import PadreDashStack from "@/features/padre/navigation/PadreDashStack";
@@ -27,6 +28,16 @@ export default function PadreNavigator() {
           title: "Hijos",
           tabBarIcon: ({ color, size }) => (
             <MaterialIcons name="people" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="PadreReporteEstudiante"
+        component={ReporteEstudianteScreen}
+        options={{
+          title: "Reportes",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialIcons name="assignment" size={size} color={color} />
           ),
         }}
       />

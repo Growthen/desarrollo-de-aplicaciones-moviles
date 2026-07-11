@@ -5,6 +5,7 @@ import ProfesorScreen from "../screens/ProfesorScreen";
 import IncidenceForm from "../screens/IncidenceForm";
 import IncidenceDetail from "../screens/IncidenceDetail";
 import IncidencesHistoryScreen from "../screens/IncidencesHistoryScreen";
+import { ReporteClaseScreen } from "@/features/reports";
 
 const Stack = createNativeStackNavigator();
 
@@ -15,6 +16,7 @@ export default function ProfesorStack() {
       <Stack.Screen name="IncidenceForm" component={IncidenceForm} />
       <Stack.Screen name="IncidenceDetail" component={IncidenceDetail} />
       <Stack.Screen name="IncidencesHistory" component={IncidencesHistoryScreen} />
+      <Stack.Screen name="ReporteClase" component={ReporteClaseScreen} />
     </Stack.Navigator>
   );
 }

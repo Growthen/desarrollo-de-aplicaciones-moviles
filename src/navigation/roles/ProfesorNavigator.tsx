@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import ProfesorStack from "@/features/profesor/navigation/ProfesorStack";
 import ProfesorCoursesStack from "@/features/profesor/navigation/ProfesorCoursesStack";
 import ConfigurationNavigator from "../components/ConfigurationNavigator";
+import ReportsNavigator from "../components/ReportsNavigator";
 import { MaterialIcons } from "@expo/vector-icons";
 
 const Tab = createBottomTabNavigator();
@@ -27,6 +28,16 @@ export default function ProfesorNavigator() {
           title: "Clases",
           tabBarIcon: ({ color, size }) => (
             <MaterialIcons name="school" size={size} color={color} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="ProfesorReportes"
+        component={ReportsNavigator}
+        options={{
+          title: "Reportes",
+          tabBarIcon: ({ color, size }) => (
+            <MaterialIcons name="assignment" size={size} color={color} />
           ),
         }}
       />
