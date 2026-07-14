@@ -20,7 +20,7 @@ export default function PadreScreen() {
   };
   const navigator = useNavigation<NativeStackNavigationProp<PadreDashStackParams>>();
   const { hijos, IncidenciasxHijo, loading, error, cargarDatos } = useloadDatos();
-  
+
   const [profileUrl, setProfileUrl] = useState<string | null>(null);
 
   useFocusEffect(
