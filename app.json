@@ -1,16 +1,16 @@
 {
   "expo": {
     "name": "sistema-incidencias",
-    "slug": "sistema-incidencias",
+    "slug": "sistema-de-incidencias",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#1565c0"
     },
     "ios": {
       "supportsTablet": true,
@@ -21,18 +21,19 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/adaptive_icon.png",
+        "backgroundColor": "#1565c0"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.READ_MEDIA_IMAGES",
-        "android.permission.CAMERA"
-      ]
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "package": "com.growthen.sistemadeincidencias"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/icon.png"
     },
     "plugins": [
       "expo-secure-store",
@@ -44,6 +45,12 @@
           "cameraPermission": "La app necesita acceso a la cámara para tomar una foto de perfil."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "66fe03f8-2118-463e-b078-2cbd03e88e48"
+      }
+    },
+    "owner": "growthen"
   }
 }

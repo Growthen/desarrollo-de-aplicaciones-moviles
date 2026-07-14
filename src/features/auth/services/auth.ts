@@ -12,7 +12,7 @@ import type {
 import { getToken } from "./token";
 
 // 2. 10.0.2.2 = localhost, el 8080 es el puerto para el backend
-const API_BASE_URL = "http://10.0.2.2:8080";
+const API_BASE_URL = "https://backend-incidencias-egba.onrender.com/";
 
 // 3. Agregamos "axios." antes del create
 const api = axios.create({
